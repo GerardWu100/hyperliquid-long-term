@@ -1,8 +1,8 @@
 from pathlib import Path
 from uuid import UUID
 
-from hyperliquid_candles import app
-from hyperliquid_candles.config import ClickHouseSettings, IngestionSettings, Settings
+from hyperliquid_long_term import app
+from hyperliquid_long_term.config import ClickHouseSettings, IngestionSettings, Settings
 
 
 class FakeClickHouseClient:

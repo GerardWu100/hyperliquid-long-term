@@ -23,7 +23,7 @@ never the older candles near ``start``. The correct strategy is to page
 
 from __future__ import annotations
 
-from hyperliquid_candles.hyperliquid.candles import (
+from hyperliquid_long_term.hyperliquid.candles import (
     INTERVAL_MS,
     Candle,
     CandleSource,

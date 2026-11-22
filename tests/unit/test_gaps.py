@@ -1,11 +1,11 @@
 from datetime import UTC, datetime
 
-from hyperliquid_candles.ingestion.gaps import (
+from hyperliquid_long_term.ingestion.gaps import (
     CandleGap,
     parse_gap_rows,
     recoverable_gaps_query,
 )
-from hyperliquid_candles.storage.watermarks import datetime_to_ms
+from hyperliquid_long_term.storage.watermarks import datetime_to_ms
 
 
 def test_recoverable_gaps_query_bounds_scan_to_horizon_floor() -> None:

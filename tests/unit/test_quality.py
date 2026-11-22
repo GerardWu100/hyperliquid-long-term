@@ -1,4 +1,4 @@
-from hyperliquid_candles.quality.checks import latest_by_symbol_query
+from hyperliquid_long_term.quality.checks import latest_by_symbol_query
 
 
 def test_latest_by_symbol_query_filters_to_active_symbols() -> None:

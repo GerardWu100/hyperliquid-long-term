@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Protocol
 
-from hyperliquid_candles.hyperliquid.candles import Candle
+from hyperliquid_long_term.hyperliquid.candles import Candle
 
 
 class InsertClient(Protocol):

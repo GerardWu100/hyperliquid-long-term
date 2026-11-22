@@ -20,27 +20,27 @@ from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID
 
-from hyperliquid_candles.config import Settings, load_settings
-from hyperliquid_candles.hyperliquid.candles import INTERVAL_MS
-from hyperliquid_candles.hyperliquid.client import HyperliquidClient
-from hyperliquid_candles.hyperliquid.universe import select_symbols
-from hyperliquid_candles.ingestion.fetch import fetch_candle_window
-from hyperliquid_candles.ingestion.gaps import (
+from hyperliquid_long_term.config import Settings, load_settings
+from hyperliquid_long_term.hyperliquid.candles import INTERVAL_MS
+from hyperliquid_long_term.hyperliquid.client import HyperliquidClient
+from hyperliquid_long_term.hyperliquid.universe import select_symbols
+from hyperliquid_long_term.ingestion.fetch import fetch_candle_window
+from hyperliquid_long_term.ingestion.gaps import (
     parse_gap_rows,
     recoverable_gaps_query,
 )
-from hyperliquid_candles.ingestion.incremental import build_incremental_work_items
-from hyperliquid_candles.ingestion.windows import (
+from hyperliquid_long_term.ingestion.incremental import build_incremental_work_items
+from hyperliquid_long_term.ingestion.windows import (
     compute_initial_start_ms,
     earliest_open_ms_for_candle_count,
     last_closed_open_ms,
 )
-from hyperliquid_candles.logging_setup import setup_logging
-from hyperliquid_candles.notifications import configure_notifications
-from hyperliquid_candles.ratelimit import TokenBucket
-from hyperliquid_candles.scheduler import run_scheduler
-from hyperliquid_candles.storage.clickhouse_client import wait_for_clickhouse
-from hyperliquid_candles.storage.runs import (
+from hyperliquid_long_term.logging_setup import setup_logging
+from hyperliquid_long_term.notifications import configure_notifications
+from hyperliquid_long_term.ratelimit import TokenBucket
+from hyperliquid_long_term.scheduler import run_scheduler
+from hyperliquid_long_term.storage.clickhouse_client import wait_for_clickhouse
+from hyperliquid_long_term.storage.runs import (
     RunSummary,
     SymbolStatus,
     insert_run_summary,
@@ -49,9 +49,9 @@ from hyperliquid_candles.storage.runs import (
     new_run_id,
     utc_now,
 )
-from hyperliquid_candles.storage.schema import create_schema
-from hyperliquid_candles.storage.watermarks import datetime_to_ms, query_watermarks_ms
-from hyperliquid_candles.storage.writer import insert_candles
+from hyperliquid_long_term.storage.schema import create_schema
+from hyperliquid_long_term.storage.watermarks import datetime_to_ms, query_watermarks_ms
+from hyperliquid_long_term.storage.writer import insert_candles
 
 LOGGER = logging.getLogger(__name__)
 
@@ -80,7 +80,7 @@ def run_once(
 ) -> CycleResult:
     """Run one catch-up ingestion cycle.
 
-    This function is the entrypoint for `hyperliquid-candles-run-once`, systemd timers, and
+    This function is the entrypoint for `hyperliquid-long-term-run-once`, systemd timers, and
     each catch-up cycle inside the long-running scheduler. Standalone callers keep
     the default logging setup behavior. The scheduler disables per-cycle logging
     setup because it configures process logging once before entering the loop.

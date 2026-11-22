@@ -13,13 +13,13 @@ from tenacity import (
     wait_exponential_jitter,
 )
 
-from hyperliquid_candles.hyperliquid.candles import (
+from hyperliquid_long_term.hyperliquid.candles import (
     INTERVAL_1M,
     INTERVAL_MS,
     Candle,
     parse_candles,
 )
-from hyperliquid_candles.ratelimit import TokenBucket
+from hyperliquid_long_term.ratelimit import TokenBucket
 
 LOGGER = logging.getLogger(__name__)
 HYPERLIQUID_INFO_URL = "https://api.hyperliquid.xyz/info"

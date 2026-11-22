@@ -1,7 +1,7 @@
 import logging
 from pathlib import Path
 
-from hyperliquid_candles import logging_setup
+from hyperliquid_long_term import logging_setup
 
 
 def test_setup_logging_prunes_old_runs_and_quiets_httpx(

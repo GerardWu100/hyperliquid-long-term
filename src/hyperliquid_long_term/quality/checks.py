@@ -5,13 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from hyperliquid_candles.config import IngestionSettings, Settings, load_settings
-from hyperliquid_candles.hyperliquid.client import HyperliquidClient
-from hyperliquid_candles.hyperliquid.universe import select_symbols
-from hyperliquid_candles.ingestion.gaps import gap_query
-from hyperliquid_candles.logging_setup import setup_logging
-from hyperliquid_candles.ratelimit import TokenBucket
-from hyperliquid_candles.storage.clickhouse_client import wait_for_clickhouse
+from hyperliquid_long_term.config import IngestionSettings, Settings, load_settings
+from hyperliquid_long_term.hyperliquid.client import HyperliquidClient
+from hyperliquid_long_term.hyperliquid.universe import select_symbols
+from hyperliquid_long_term.ingestion.gaps import gap_query
+from hyperliquid_long_term.logging_setup import setup_logging
+from hyperliquid_long_term.ratelimit import TokenBucket
+from hyperliquid_long_term.storage.clickhouse_client import wait_for_clickhouse
 
 
 @dataclass(frozen=True)

@@ -1,12 +1,12 @@
 from datetime import UTC, datetime
 
 import pytest
-from hyperliquid_candles.hyperliquid.candles import (
+from hyperliquid_long_term.hyperliquid.candles import (
     Candle,
     dedupe_by_symbol_open_time,
     parse_candle,
 )
-from hyperliquid_candles.ingestion.windows import (
+from hyperliquid_long_term.ingestion.windows import (
     compute_initial_start_ms,
     earliest_open_ms_for_candle_count,
     last_closed_open_ms,

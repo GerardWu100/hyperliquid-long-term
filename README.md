@@ -48,9 +48,9 @@ Save this as `docker-compose.yml` in an empty folder:
 
 ```yaml
 services:
-  hyperliquid-candles:
+  hyperliquid-long-term:
     image: ghcr.io/gerardwu100/hyperliquid-long-term:latest
-    container_name: hyperliquid-candles
+    container_name: hyperliquid-long-term
     restart: unless-stopped
     environment:
       - TZ=America/Toronto
@@ -77,7 +77,7 @@ repository too.
 ### Option B: one `docker run` command
 
 ```bash
-docker run -d --name hyperliquid-candles --restart unless-stopped \
+docker run -d --name hyperliquid-long-term --restart unless-stopped \
   --network single \
   -e TZ=America/Toronto \
   -v ~/.containers/hyperliquid-long-term:/data \
@@ -93,7 +93,7 @@ docker run -d --name hyperliquid-candles --restart unless-stopped \
 | `docker network inspect single` lists the ClickHouse container | The collector finds ClickHouse by name only on a shared network | Rename `single` in both places to the network ClickHouse is on, or add ClickHouse to `single` |
 | The database exists and the user can write to it | The collector creates tables but not the database | Run the `CREATE DATABASE` command in [Setup](#setup), and grant the user `SELECT`, `INSERT`, `CREATE TABLE`, and `ALTER TABLE` on it |
 
-Then run `docker logs -f hyperliquid-candles`. A working start shows the first
+Then run `docker logs -f hyperliquid-long-term`. A working start shows the first
 collection cycle; `ClickHouse not ready` lines mean the host, port, or network
 is wrong.
 
@@ -102,7 +102,7 @@ is wrong.
 | Installed with | Update with |
 |---|---|
 | Compose | `docker compose pull && docker compose up -d` |
-| `docker run` | `docker pull ghcr.io/gerardwu100/hyperliquid-long-term:latest`, then `docker rm -f hyperliquid-candles`, then the same `docker run` command again |
+| `docker run` | `docker pull ghcr.io/gerardwu100/hyperliquid-long-term:latest`, then `docker rm -f hyperliquid-long-term`, then the same `docker run` command again |
 
 The candles live in ClickHouse and the logs in the folder, not in the
 container, so updating never loses them. After an update the collector resumes
@@ -151,9 +151,9 @@ CREATE DATABASE IF NOT EXISTS hyperliquid
 ## Usage
 
 ```bash
-uv run hyperliquid-candles              # keep collecting; catch up immediately
-uv run hyperliquid-candles-run-once     # collect one cycle and exit
-uv run hyperliquid-candles-quality      # report freshness, gaps, and duplicates
+uv run hyperliquid-long-term            # keep collecting; catch up immediately
+uv run hyperliquid-long-term-run-once   # collect one cycle and exit
+uv run hyperliquid-long-term-quality    # report freshness, gaps, and duplicates
 ```
 
 To build and run the service from this checkout with Docker instead of the
@@ -172,7 +172,7 @@ the script starts the deployment either way. It works from any directory and
 stops at the first failure, so a failed pull cannot silently redeploy old code.
 
 Docker mounts the root `.env` inside the container and writes logs to
-`~/.containers/hyperliquid-candles`. Inside the container,
+`~/.containers/hyperliquid-long-term`. Inside the container,
 `IVYDB_CLICKHOUSE_HOST` must be the ClickHouse service or container name on the
 shared Docker network `single`. Do not use `localhost` or the host-published
 port there.
@@ -225,10 +225,10 @@ still collected, the cycle is marked `partial`, and the skipped symbol gets a
 ## Layout
 
 ```text
-src/hyperliquid_candles/   service code: API client, ingestion, storage, and quality checks
-scripts/                   small wrappers that run one cycle or the quality report
-tests/unit/                fast tests for core logic and fake-source ingestion
-update.sh                  deployment update script
+src/hyperliquid_long_term/   service code: API client, ingestion, storage, and quality checks
+scripts/                     small wrappers that run one cycle or the quality report
+tests/unit/                  fast tests for core logic and fake-source ingestion
+update.sh                    deployment update script
 ```
 
 ## Output

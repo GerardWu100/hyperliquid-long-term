@@ -5,7 +5,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from hyperliquid_candles import app, notifications
+from hyperliquid_long_term import app, notifications
 
 
 def test_apprise_posts_to_stored_configuration_endpoint(
@@ -30,7 +30,7 @@ def test_rate_limit_excludes_secrets_and_notification_failures(
     monkeypatch.setattr(notifier, "send", sent)
     monkeypatch.setattr(notifications.time, "monotonic", lambda: 1000)
     warning = logging.LogRecord(
-        "hyperliquid_candles.storage",
+        "hyperliquid_long_term.storage",
         logging.WARNING,
         "",
         1,
@@ -39,7 +39,7 @@ def test_rate_limit_excludes_secrets_and_notification_failures(
         None,
     )
     failure = logging.LogRecord(
-        "hyperliquid_candles.app",
+        "hyperliquid_long_term.app",
         logging.ERROR,
         "",
         1,

@@ -13,12 +13,12 @@
 # `docker-compose.yml` in the repository is the same service built from a
 # local checkout instead of pulled.
 services:
-  hyperliquid-candles:
+  hyperliquid-long-term:
     # `latest` follows master. To pin, use a release instead: `1` (every 1.x
     # release), `1.0` (fixes only), or `1.0.0` (exactly that release), or a
     # single commit with `sha-<first 7 characters of the commit>`.
     image: ghcr.io/gerardwu100/hyperliquid-long-term:latest
-    container_name: hyperliquid-candles
+    container_name: hyperliquid-long-term
     # No ports: the collector only makes outgoing requests to Hyperliquid and
     # ClickHouse, so nothing needs to reach it.
     restart: unless-stopped

@@ -40,10 +40,10 @@
 
 ## Planned code excerpts
 
-1. File: `src/hyperliquid_candles/ingestion/incremental.py`
+1. File: `src/hyperliquid_long_term/ingestion/incremental.py`
    - Function/block: incremental window construction.
    - Why include this excerpt: it captures the restart-safe overlap and horizon clamp in a few lines.
-2. File: `src/hyperliquid_candles/ingestion/fetch.py`
+2. File: `src/hyperliquid_long_term/ingestion/fetch.py`
    - Function/block: backward movement of `endTime`.
    - Why include this excerpt: newest-anchored pagination is the least obvious API constraint in the project.
 

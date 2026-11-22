@@ -13,16 +13,16 @@ dependencies = [
 ]
 
 [project.scripts]
-hyperliquid-candles = "hyperliquid_candles.app:main"
-hyperliquid-candles-run-once = "hyperliquid_candles.scripts_run_once:main"
-hyperliquid-candles-quality = "hyperliquid_candles.quality.checks:main"
+hyperliquid-long-term = "hyperliquid_long_term.app:main"
+hyperliquid-long-term-run-once = "hyperliquid_long_term.scripts_run_once:main"
+hyperliquid-long-term-quality = "hyperliquid_long_term.quality.checks:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/hyperliquid_candles"]
+packages = ["src/hyperliquid_long_term"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

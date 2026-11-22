@@ -1,15 +1,15 @@
 services:
-  hyperliquid-candles:
+  hyperliquid-long-term:
     build: .
-    container_name: hyperliquid-candles
+    container_name: hyperliquid-long-term
     restart: unless-stopped
     # Logs (and optional config.toml overrides) live under
-    # ~/.containers/hyperliquid-candles, mounted as /data. ClickHouse secrets
+    # ~/.containers/hyperliquid-long-term, mounted as /data. ClickHouse secrets
     # always come from the repo-root .env, bind-mounted into the image below.
     environment:
       - HL_DATA_DIR=/data
     volumes:
-      - $HOME/.containers/hyperliquid-candles:/data
+      - $HOME/.containers/hyperliquid-long-term:/data
       - ./.env:/app/.env:ro
     # ClickHouse runs on the shared external Docker network "single". This
     # service joins that network and reaches ClickHouse by its service/container

@@ -12,7 +12,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import apprise
 from dotenv import dotenv_values
 
-from hyperliquid_candles.config import PROJECT_ROOT
+from hyperliquid_long_term.config import PROJECT_ROOT
 
 LOGGER = logging.getLogger(__name__)
 ALERT_COOLDOWN_SECONDS = 900
@@ -20,7 +20,7 @@ NOTIFICATION_TIMEOUT_SECONDS = 5
 SHUTDOWN_WAIT_SECONDS = 10
 SHUTDOWN_POLL_SECONDS = 0.05
 MAX_PENDING_NOTIFICATIONS = 8
-PROJECT_LOGGER = "hyperliquid_candles"
+PROJECT_LOGGER = "hyperliquid_long_term"
 
 
 class Notifications(logging.Handler):

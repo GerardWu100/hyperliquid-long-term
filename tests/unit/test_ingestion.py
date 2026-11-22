@@ -1,6 +1,6 @@
-from hyperliquid_candles.hyperliquid.candles import Candle
-from hyperliquid_candles.ingestion.fetch import fetch_candle_window
-from hyperliquid_candles.ingestion.incremental import build_incremental_work_items
+from hyperliquid_long_term.hyperliquid.candles import Candle
+from hyperliquid_long_term.ingestion.fetch import fetch_candle_window
+from hyperliquid_long_term.ingestion.incremental import build_incremental_work_items
 
 
 class FakeCandleSource:

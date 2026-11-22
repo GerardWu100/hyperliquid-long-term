@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from hyperliquid_candles.hyperliquid.candles import INTERVAL_MS
-from hyperliquid_candles.ingestion.windows import earliest_open_ms_for_candle_count
+from hyperliquid_long_term.hyperliquid.candles import INTERVAL_MS
+from hyperliquid_long_term.ingestion.windows import earliest_open_ms_for_candle_count
 
 
 @dataclass(frozen=True)

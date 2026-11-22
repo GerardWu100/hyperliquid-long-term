@@ -8,6 +8,14 @@
 - 2026-06-24: Candle storage is lossless: Float64 prices with Delta + ZSTD(12), Float64 volume with plain ZSTD(12) (see COMPRESSION_BENCHMARK.md). Never downcast or round prices or volume. The schema uses `CREATE TABLE IF NOT EXISTS` and never alters existing tables.
 - 2026-07-13: The limiter reserves the full estimated candle weight (20 + 1 per 60 requested minutes) before each HTTP attempt, not after the response, to stop cold-start bursts.
 - 2026-10-17: An allowlisted symbol that is not an active perp is skipped (status `skipped`, cycle `partial`) instead of failing the whole cycle.
+- 2026-11-21: Every code name now matches the repository: package `hyperliquid_long_term`, commands `hyperliquid-long-term[-run-once|-quality]`, Compose service and container `hyperliquid-long-term`, data folder `~/.containers/hyperliquid-long-term`. No alias for the old `hyperliquid-candles` names. Stored and external names did not change: ClickHouse database `hyperliquid`, its tables, `IVYDB_*`/`HL_*` variables, log file names, and the GHCR image. One-time server steps, in this order, from the checkout:
+  1. `docker compose down` (before the pull: the old file still names `hyperliquid-candles`; after the pull, `down` treats it as an orphan and leaves the old collector running beside the new one. If you already pulled, run `docker rm -f hyperliquid-candles` instead.)
+  2. `git pull`
+  3. `mv ~/.containers/hyperliquid-candles ~/.containers/hyperliquid-long-term` (the target must not exist yet, or `mv` nests the folder inside it)
+  4. `docker compose up -d --build`
+  5. `docker ps --filter name=hyperliquid` shows only `hyperliquid-long-term`.
+
+  Do not use `./update.sh` for this deploy: it pulls before `down`. The few minutes of downtime are far inside the 3.47-day horizon, so the collector refills them from stored rows. Published-image installs (`docker-compose.example.yml`) need `docker rm -f hyperliquid-candles` after `docker compose pull && docker compose up -d`, or `up -d --remove-orphans`.
 
 ## Assumptions
 

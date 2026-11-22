@@ -1,10 +1,10 @@
 from dataclasses import replace
 
 import pytest
-from hyperliquid_candles import app
-from hyperliquid_candles.config import ClickHouseSettings, IngestionSettings, Settings
-from hyperliquid_candles.hyperliquid.candles import INTERVAL_MS, Candle
-from hyperliquid_candles.storage.runs import RUN_COLUMNS, SYMBOL_STATUS_COLUMNS
+from hyperliquid_long_term import app
+from hyperliquid_long_term.config import ClickHouseSettings, IngestionSettings, Settings
+from hyperliquid_long_term.hyperliquid.candles import INTERVAL_MS, Candle
+from hyperliquid_long_term.storage.runs import RUN_COLUMNS, SYMBOL_STATUS_COLUMNS
 
 
 class FakeQueryResult:

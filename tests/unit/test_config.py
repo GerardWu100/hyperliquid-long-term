@@ -3,8 +3,8 @@ from dataclasses import fields
 from pathlib import Path
 
 import pytest
-from hyperliquid_candles import config as config_module
-from hyperliquid_candles.config import IngestionSettings, Settings, load_settings
+from hyperliquid_long_term import config as config_module
+from hyperliquid_long_term.config import IngestionSettings, Settings, load_settings
 
 
 def test_load_settings_reads_env_and_commented_config(tmp_path: Path) -> None:

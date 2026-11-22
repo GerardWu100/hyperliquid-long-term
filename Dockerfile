@@ -19,4 +19,4 @@ COPY scripts ./scripts
 # from a .env file mounted at /app/.env when the container starts.
 RUN uv sync --frozen --no-dev
 
-CMD ["uv", "run", "hyperliquid-candles"]
+CMD ["uv", "run", "hyperliquid-long-term"]

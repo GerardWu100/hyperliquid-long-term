@@ -1,7 +1,7 @@
 import logging
 
 import pytest
-from hyperliquid_candles.hyperliquid.universe import select_symbols
+from hyperliquid_long_term.hyperliquid.universe import select_symbols
 
 META = {
     "universe": [{"name": "BTC"}, {"name": "ETH"}, {"name": "OLD", "isDelisted": True}]

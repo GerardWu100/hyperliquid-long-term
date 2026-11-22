@@ -1,5 +1,5 @@
-from hyperliquid_candles.hyperliquid.candles import Candle
-from hyperliquid_candles.storage.writer import insert_candles
+from hyperliquid_long_term.hyperliquid.candles import Candle
+from hyperliquid_long_term.storage.writer import insert_candles
 
 
 class RecordingInsertClient:

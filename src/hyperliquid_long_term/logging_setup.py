@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-from hyperliquid_candles.config import data_dir
+from hyperliquid_long_term.config import data_dir
 
 # Size at which a log file rolls over to `<name>.1`, `<name>.2`, ...
 LOG_MAX_BYTES = 10 * 1024 * 1024

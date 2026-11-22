@@ -23,7 +23,7 @@ def data_dir() -> Path:
     Defaults to the project root for local ``uv run`` commands. Set
     ``HL_DATA_DIR`` to relocate logs (and optional ``config.toml`` overrides)
     to another directory. The Docker service sets ``HL_DATA_DIR=/data`` and
-    bind-mounts ``~/.containers/hyperliquid-candles`` there for logs only.
+    bind-mounts ``~/.containers/hyperliquid-long-term`` there for logs only.
 
     ClickHouse secrets always load from ``PROJECT_ROOT / ".env"`` so one file in
     the repo root works for both local runs and Docker (compose bind-mounts it
