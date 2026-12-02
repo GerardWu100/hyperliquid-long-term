@@ -28,7 +28,10 @@ See `TRAIL_NOTES.md` for settled design choices and known traps.
 You need a computer that stays on, with [Docker](https://docs.docker.com/engine/install/),
 and a ClickHouse server it can reach. No clone and no build: the published
 image works on ordinary PCs and servers (amd64) and on Raspberry Pi or ARM
-servers (arm64).
+servers (arm64), including Docker on an Apple Silicon Mac. On Linux hosts
+that enforce Security-Enhanced Linux (SELinux), such as Fedora, the `Z`
+mount option gives this container access to its dedicated data folder and
+settings file. Keep the host paths scoped to those collector files.
 
 First create the settings file. The collector reads ClickHouse credentials
 from it; they never go into the image:
@@ -55,8 +58,8 @@ services:
     environment:
       - TZ=America/Toronto
     volumes:
-      - ~/.containers/hyperliquid-long-term:/data                # logs, optional config.toml
-      - ~/.containers/hyperliquid-long-term/.env:/app/.env:ro    # ClickHouse settings
+      - ${HOME}/.containers/hyperliquid-long-term:/data:Z                # logs, optional config.toml
+      - ${HOME}/.containers/hyperliquid-long-term/.env:/app/.env:ro,Z    # ClickHouse settings
     networks:
       - single
 
@@ -80,8 +83,8 @@ repository too.
 docker run -d --name hyperliquid-long-term --restart unless-stopped \
   --network single \
   -e TZ=America/Toronto \
-  -v ~/.containers/hyperliquid-long-term:/data \
-  -v ~/.containers/hyperliquid-long-term/.env:/app/.env:ro \
+  -v "$HOME/.containers/hyperliquid-long-term:/data:Z" \
+  -v "$HOME/.containers/hyperliquid-long-term/.env:/app/.env:ro,Z" \
   ghcr.io/gerardwu100/hyperliquid-long-term:latest
 ```
 

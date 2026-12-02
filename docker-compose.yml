@@ -9,8 +9,8 @@ services:
     environment:
       - HL_DATA_DIR=/data
     volumes:
-      - $HOME/.containers/hyperliquid-long-term:/data
-      - ./.env:/app/.env:ro
+      - $HOME/.containers/hyperliquid-long-term:/data:Z
+      - ./.env:/app/.env:ro,Z
     # ClickHouse runs on the shared external Docker network "single". This
     # service joins that network and reaches ClickHouse by its service/container
     # name over the internal HTTP port. Set in the repo-root .env:
